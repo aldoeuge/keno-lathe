@@ -1,0 +1,16 @@
+{
+  "name": "keno",
+  "version": "1.0.0",
+  "description": "CAD, CAM, Post Processor, Simulator for Lathes\r Hope it helps somebody as it helped me ( from hard to use, and licensed CAM Products )",
+  "main": "KENO.js",
+  "scripts": {
+    "start": "browser-sync start --server --files '*.html, *.css, *.js'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}

@@ -1,0 +1,614 @@
+*,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    font-family:verdana;
+    font-size: 12px;
+  }
+  #roughOpParams,  #profileOpParams, #entryParams, #partingOpParams, #simulationDiv{
+    box-sizing: border-box;
+    background-color: #cecfd2; 
+    position:absolute;
+    display:flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    padding: 10px; 
+    margin: 10px; 
+    border-radius: 10px;
+    width: 85%;
+    gap:3px;
+    >div{
+      display:flex;
+      justify-content: space-between;
+    }
+    >div>input{
+      float:right;
+      width:30%;
+      height:20px;
+    }
+  }
+  canvas {
+    border: solid 1px black;
+  }
+  button {
+    margin: 0 5px;
+    > span{
+      height: 10px;
+      font-size: 14px !important;
+    }
+  }
+  .unitTool{
+    display: flex !important;
+    justify-content: space-around !important;
+  }
+  select, input {
+    padding: 0.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.2rem;
+    background: #f8fafc;
+    color: #1f2937;
+    padding-top: 10px;
+  }
+  .operations{
+    display:flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 10px;
+    height:100%;
+    position: relative;
+    margin:5px;
+    background-color: white;
+    width:95%;
+    overflow:auto;
+  }
+  .toolList{
+    display:flex;
+    flex-direction: column;
+    border-radius: 10px;
+    height:100%;
+    position: relative;
+    margin:5px 5px 5px 10px;
+    padding: 10px;
+    background-color: #e5e7eb;
+    overflow:auto;
+  }
+  .inputContainer{
+    width:10%;
+    height:20px;
+    position: relative;
+    input{ z-index: 1000;
+      opacity:0
+    }
+    span{ z-index: 50}
+    .overlap{
+      position: absolute;
+      border-style: none;
+      padding: 0
+    }
+  }
+  input{
+    outline: 1px solid rgb(0, 0, 0);
+    width: 50%;
+    height: 20px;
+    &:focus{
+        opacity: 1;
+        outline: 2px solid #09f;
+    }
+  }
+  .mainCanvas{
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    padding : 0;
+    margin:0;
+  }
+  .invisible{
+    display: none !important;
+    pointer-events: none;
+  }
+  .row{
+    width:100%;
+    display:flex !important;
+    flex-direction:row !important;
+    justify-content:start;
+  }
+  .inputRow{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    align-items: start;
+    justify-content: start;
+    gap:0px;
+    margin-bottom: 5px;
+  }
+  .info{
+    display:flex;
+    flex-direction:row;
+    float:right;
+  }
+  .paramInput{
+    width: 125px;
+    height: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.2rem;
+    background: #f8fafc;
+    color: #1f2937;
+  }
+  .left-sidebar{
+    margin:10px;
+    width: 300px;
+    height:800px;
+    background: #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+     * >input{
+      height:35px !important;
+      border: none !important;
+      outline: none;
+      opacity: 0;
+    }
+    >button {
+      width: 95%;
+      height:35px;
+      background: white;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      text-align: left;
+      margin: 0.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: #374151;
+      &:hover {
+        background-color: #cecfd2 !important;
+        border-color: #cbd5e1;
+        box-shadow: 0 4px 7px rgba(0,0,0,0.05);
+      }
+    }
+  }
+  button{
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  #toolsPopup{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width:500px;
+    height:500px;
+    border: solid black 1px;
+    border-radius: 15px;
+    background-color:white;
+    margin:300px;
+    z-index: 10000;
+    }
+  .woPopup{
+    padding:15px;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width:220px;
+    height:200px;
+    border: solid black 1px;
+    border-radius: 15px;
+    background-color:#e5e7eb;
+    margin:300px;
+  }
+  .gcodePopup{
+    background: #e5e7eb;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 20vh;
+    left: 30%;
+    width:400px;
+    height:400px;
+    border-radius: 15px;
+    margin:200px;
+  }
+  .msgPopup{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 10%;
+    left: 30%;
+    width:150px;
+    height:150px;
+    border: solid red 3px;
+    border-radius: 15px;
+    background-color:white;
+    margin:200px;
+  }
+  .opPopup{
+    background: #e5e7eb;
+    display:flex;
+    flex-direction: column;
+    position: relative;
+    width:300px;
+    height:700px;
+    border: none;
+    border-radius: 15px;
+    padding:10px;
+    margin:10px;
+  }
+  .center{
+    text-align: center;
+    padding: 8px;
+    >button{
+      background-color: white;
+      border: 1px solid #e5e7eb;
+      height: 50px;
+      width: 80px;
+      border-radius: 15px;
+    }
+  }
+  #selectToolDropdown{
+    border-radius: 10px;
+    padding:10px;
+    background-color: rgb(207, 205, 205);
+    position:absolute;
+    top:98px;
+    z-index:99999;
+    width: 200px;
+    box-shadow: 0px 0px 10px gray;
+    align-items: center;
+    justify-content: center;
+    button{
+      width: 95%;
+      height: 20px;
+      margin-bottom: 5px;
+      text-align: center;
+      font-weight: bold;
+      &:hover{ background-color: #d1d5db; }
+    }
+  }
+  #operationsDropDown, #cutStylesDropdown, #aproachStylesDropdown, #entryDropdown{
+    display:flex;
+    flex-direction: column;
+    padding:10px;
+    background-color: rgb(207, 205, 205);
+    position:absolute;
+    top:45px ;
+    z-index:99999;
+    width: 200px;
+    box-shadow: 0px 0px 10px gray;
+    border-radius:10px;
+    
+    button{
+      width:95%;
+      &:hover{
+      background-color: #d1d5db;
+      }
+    }
+  }
+  .toolInputs{
+    height: 10px;
+    width: 50px;
+  }
+  .addNewToolBtn{
+    margin:15px; 
+    background-color: white; 
+    color: black;
+    width: 100px;
+    height: 25px;
+  }
+  .addNewToolBtn:hover{
+    background-color: #cecfd2; 
+    color: white;
+  }
+  .col{
+    display:flex;
+    flex-direction: column;
+  }
+  .col-1 {
+    width: 8.3333%;
+  }
+  .col-1 >*{
+    width: 100%;
+  }
+  .col-2 {
+    width: 16.6666%;
+  }
+  .col-3 {
+    width: 25%;
+  }
+  .col-4 {
+    width: 33.3333%;
+  }
+  .col-5 {
+    width: 41.6666%;
+  }
+  .col-6 {
+    width: 50%;
+  }
+  .col-7 {
+    width: 58.3333%;
+  }
+  .col-8 {
+    width: 66.6666%;
+  }
+  .col-9 {
+    width: 75%;
+  }
+  .col-10 {
+    width: 83.3333%;
+  }
+  .col-11 {
+    width: 91.666%;
+  }
+  .col-12 {
+    width: 100%;
+  }
+  .selected-btn{
+    background-color:cornflowerblue !important;
+  }
+  #openOperationsDropdown, #openSelectToolDropdown , #cutStyleBtn, #selectLineBtn{
+    width: 200px;
+    height: 30px;
+    font-weight: bold;
+    &:hover{
+      background-color: #d1d5db;
+    }
+  }
+  #selectLineDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #aproachDiv{
+    position:absolute;
+    top:350px;
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    background-color: #cecfd2; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 10px; 
+    margin: 10px; 
+    border-radius: 10px;
+    height:90px !important;
+    #AproachStyleBtn,#SetAproachBtn #SetRetractBtn, #RetractStyleBtn{
+      width:50%
+    }
+  }
+  #feedDiv{
+    position:absolute;
+    top:270px;
+    width:85%;
+    display: flex;
+    flex-direction: column;
+    background-color: #cecfd2; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 10px; 
+    margin: 10px; 
+    border-radius: 10px;
+    #AproachStyleBtn,#SetAproachBtn{
+      width:50%
+    }
+  }
+  #entryBtn{
+    width:50%;
+    height:20px;
+    margin:10px;
+  }
+  #calcOp, #publishOp, #closeOp, #AproachStyleBtn, #entryBtn, #simulateOp{
+    &:hover{ background-color: #d1d5db; }
+  } 
+  #gCodeBox{
+    width:100%;
+    height:300px;
+  }
+  #toolTypeDropDownList{
+    position: absolute;
+    background-color: rgb(207, 205, 205);
+    padding:5px;
+    border-radius: 10px;
+    z-index: 10000;
+    top:30px;
+    box-shadow: 0px 0px 10px gray;
+  }
+  #toolTypeDropDownBtn{
+    width: 70px;
+    height: 20px;
+    &:hover{ background-color: #d1d5db; }
+  }
+  #saveToolBtn, #deleteToolBtn, #toggleToolSideBtn{
+    margin-top: 10px;
+    &:hover{ background-color: #d1d5db; }
+  }
+  .mainButtonDiv{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .optionalsTitle{
+    justify-content: center; font-weight: bold; margin-bottom:15px;
+  }
+  #toolParams{
+    label{ margin-bottom:10px; }
+  }
+
+  .controlBtn{
+    width:27%; 
+    height:25px;
+  }
+
+
+  #title{
+    display:flex;
+    flex-direction: row;
+    width:100%;
+    justify-content: flex-start;
+    justify-items: center;
+    align-items: center;
+    font-size: 25px;
+    margin:5px 12px;
+    font-family: "Science Gothic";
+  }
+
+.tooltip-box {
+  /* Initially hidden */
+  visibility: hidden;
+  opacity: 0;
+
+  /* Position it relative to the container */
+  position: absolute;
+  bottom: 100%; /* Place it above the text */
+  left: 50%;
+  transform: translateX(-50%); /* Center the tooltip horizontally */
+
+  /* Optional Styling */
+  padding: 5px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  z-index: 10;
+  transition: opacity 0.3s; /* Smooth transition */
+}
+.tooltip-box img {
+  /* Define the size of the tooltip image */
+  width: 250px;
+  height: auto;
+  display: block;
+}
+.tooltip-container:hover .tooltip-box {
+  visibility: visible;
+  opacity: 1;
+
+}
+
+.sidebar-selected{
+  border: 3px solid black !important;
+}
+
+.operationItem{
+  background: #e5e7eb;
+  margin: 5px 5px 0 5px;
+  border-radius: 5px;
+  display:flex;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+
+}
+.operationButtons{
+  display:flex;
+  margin-left: auto;
+  >button{
+    margin:0 2px;
+    box-shadow: none !important;
+    &:hover{
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+.constraint-input{
+  width: 55px !important;
+  height: 20px;
+  margin-left: 5px;
+}
+
+#projectInputContainer{
+  position: relative; 
+  margin:5px 8px; 
+  width: 94%;
+  >span{
+    position: absolute; 
+    left:0; 
+    top:0; 
+    z-index:10; 
+    padding:10px; 
+    height:35px; 
+    border-radius:5px; 
+    width:100%;
+    background-color: white;
+  }
+  >input{
+    position: relative; 
+    width:100%; 
+    height:100px; 
+    z-index:50;
+    cursor: pointer !important; 
+  }
+  &:hover {
+    >span{
+      background-color: #cecfd2 !important;
+      border-color: #cbd5e1;
+      /* transform: translateY(-4px); */
+      box-shadow: 0 4px 7px rgba(0,0,0,0.05);
+    }
+  }  
+}
+.constraint-item{
+  border: 1px solid rgb(100, 100, 100);
+  margin: 5px;
+  padding: 5px;
+  border-radius: 10px;
+  input{
+    width: 60px !important;
+    height: 20px;
+  }
+}
+#visualization { 
+    width: 1200px ;
+    height: 900px;
+    position: absolute;
+    top:207px;
+    left:329px;
+}
+input[type="checkbox"] {
+  outline: none;
+  accent-color:#006c23;
+}
+
+#exportMesh{
+  position:absolute;
+  top:680px;
+  left:1180px;
+  z-index:550;
+}
+
+#distanceLabel{
+  display:block;
+  position: absolute;
+  width:150px;
+  left:350px;
+  top:720px;
+}
+.constraintDD{
+  position : absolute;
+  z-index : 10;
+  display : flex;
+  flex-direction : column;
+  background-color : #e5e7eb;
+  left : 40px;
+  top : 95px;
+  padding : 5px;
+  border-radius : 5px;
+}
+#profileFinishOpParams{
+  background-color: #cecfd2;
+  border-radius: 10px;
+  padding: 10px;
+  width:92%;
+  margin:10px;
+}

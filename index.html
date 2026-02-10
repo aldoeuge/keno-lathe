@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check,close,delete,edit,north,south,visibility,zoom_in,zoom_out" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+    <title>KENO</title>
+    <link id="favicon" rel="icon" href="./assets/KENO_favicon.svg" type="image/x-icon">
+    <script type="importmap">
+        {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@v0.175.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@v0.175.0/examples/jsm/"
+        }
+        }
+    </script>
+    <script type="module" defer src="KENO.js"></script>
+
+  </head >
+
+  <body>
+    <h1 id="title">KENO</h1>
+
+    <div id="stockPopup" class="woPopup invisible pu">
+      <label style="margin-top: 15px;">Stock Diameter </label>
+      <input id="stockDiameter" style="margin-top: 1px;"></input>
+      <label style="margin-top: 15px;">Stock Length </label>
+      <input id="stockLength" style="margin-top: 1px;"></input>
+      <button id="closePopupStock" style="margin-top: 15px;">Done</button>
+    </div>
+
+    <div id="acceptCancelPU" class="woPopup invisible pu">
+      <label> Are you sure you want to load</label>
+      <label id="ACPULabel" style="font-weight:bold"></label>
+      <label> Unsaved changes will be lost.</label>
+
+      <span class="row" style="margin:30px 0px; justify-content: space-around; width:100%">
+        <button id="acceptPUBtn">Accept</button>
+        <button id="cancelPUBtn">Cancel</button>
+      </span>
+      <div class="row" style="margin-top:10px">
+        <input type="checkbox" id="loadToolsCB" style="width:25%; outline: none">
+        <label for="loadToolsCB"> Load Tools from file </label>
+      </div>
+    </div>
+
+    <div id="exportPU" class="woPopup invisible  pu">
+      <label> Choose File Name</label><br>
+
+      <input id="projectName" type="text" placeholder="KENO Project" style="width:100%"></input>
+      <span class="row" style="margin:30px 0px; justify-content: space-around; width:100%">
+        <button id="acceptExport">Accept</button>
+        <button id="cancelExport">Cancel</button>
+      </span>
+    </div>
+
+    <div id="woPopup" class="woPopup invisible pu">
+      <label>Position (z) </label>
+      <input id="woPosZ" style="margin: 20px 0"></input>
+      <button id="closePopupWo">Done</button>
+    </div>
+
+    <div id="toolsPopup" class="invisible pu">
+      <div class="row">
+        <div class="col col-6">
+          <button id="addTool" class="addNewToolBtn">Add New Tool</button>
+          <div class="toolList" style=" height:400px; width:220px" id="toolList"></div>
+          <button id="closePopupTools" style="margin-left:10px; width:220px">Done</button>
+        </div>
+        <div id="toolParams" class="col col-6">
+          <div class="row">
+            <label id="toolTypeLbl">Type <label id="toolTypeLblId"></label></label>
+            <div class="col">
+              <button  id="toolTypeDropDownBtn">Select</button>
+              <div id="toolTypeDropDownList" class="invisible col pu">
+                <button id="rhombicSelect">rhombic</button>
+                <button id="grooveSelect">Groove</button>
+                <button id="circleSelect">Circular</button>
+              </div>
+            </div>
+          </div>
+          <label> width <input class="toolInputs" id="toolWidthInput"></input></label>
+          <label> height <input class="toolInputs" id="toolHeightInput"></input></label>
+          <label> angle <input class="toolInputs" id="toolAngleInput"></input></label>
+          <label> Work offset (optional)  G <input class="toolInputs" type="number" id="toolWOInput"></input></label>
+          <label> Angle Position <input class="toolInputs" type="number" id="anglePosition"></input></label>
+          <label> Side <label id="toolSideLbl"></label>  <button id="toggleToolSideBtn">Toggle</button> </label>
+          <div>
+            <canvas id="toolPreviewCanvas" width="200" height="200"></canvas>
+          </div>
+          <button id="saveToolBtn" style="width: 200px;"> Save </button>
+          <button id="deleteToolBtn" style="width: 200px;"> Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="main" class="row">
+      <div class="col left-sidebar" >
+        <button id="importFile" class="invisible">Import Project</button>
+        <div id="projectInputContainer">
+          <span>Import Project</span>
+          <input id="projectInput" type="file" >
+        </div>
+        <button id="exportFile">Export Project</button>
+        <button id="drawBtn">Draw</button>
+        <button id="selectBtn">Select Point</button>
+        <button id="addPointsBtn">Add misc points </button>
+        <button id="clearDrawing">Clear Points</button>
+        <button id="exportMeshesBtn">3D View</button>
+        <button id="setWorkOffset" class="invisible">Set Work Offset</button>
+        <button id="setStock" class="invisible">Set Stock</button>
+        <button id="tools" class="invisible">Tools Manager</button>
+        <button id="addOperation" class="invisible">Add Operation</button>
+        <div class="operations invisible" id="operations"></div>
+        <button id="exportGcode" class="invisible">Export G Code</button>
+      </div>
+      <span id="distanceLabel"></span>
+      <div class="mainCanvas">
+        <div class="row info">
+            <button id="scaleDown" class="material-symbols-outlined">zoom_out</button>
+            <button id="scaleUp" class="material-symbols-outlined">zoom_in</button>
+            <button id="reCenter"> Re-center</button>
+            <button id="deletePoint" class="invisible"> DELETE</button>
+        </div>
+
+        <div class="inputRow">
+          <div class="inputContainer">
+            Z: <input class="overlap" id="inputX" ></input>
+            <span class="overlap" id="selectedX" ></span>
+          </div>
+    
+          <div class="inputContainer">
+            X: <input class="overlap" id="inputY"></input>
+            <span class="overlap" id="selectedY"></span>
+          </div>
+          <span>
+            <button id="ModeChange" >Radius Mode</button>
+          </span>
+        </div>
+
+        <div>
+          <span id="cursorX"></span>
+          <span id="cursorY"></span>
+        </div>
+
+        <canvas id="canvas" width="1000" height="500"></canvas>
+        <div class="center">
+          <button id="cad"> CAD</button>
+          <button id="cam">CAM </button>
+        </div>
+      </div>
+
+      <canvas id="visualization" class="invisible"></canvas>
+      <span class=" invisible" style="background: none; position: absolute; top:220px; left:300px; z-index:550; border:none; width:200px " id="VisualizationCBs">
+        <input id="showStock" type="checkbox" >
+        <span style="color:white">Stock</span>
+        <input id="showPart" type="checkbox">
+        <span style="color:white">Drawn Part</span>
+        <!-- <input id="showMachined"  type="checkbox"> -->
+        <!-- <span style="color:white">Machined Part</span> -->
+      </span>
+      <button class="invisible" id="exportMesh">Export Current Mesh</button>
+      <div id="messagePopup" class="msgPopup invisible">
+        <label style="margin:10px" id="alertMessage"></label>
+        <button id="messagePopupClose">Done</button>
+      </div>
+
+      <div id="gcodePopup" class="gcodePopup invisible">
+        <textarea style="width:380px; border:none ; height: 300px" id="gcodeMessage"  cols="40" rows="5"></textarea>
+        <button id="gCodePopupClose" style="margin-top:25px;">Done</button>
+      </div>
+      <div id="constraintsSide" class="opPopup invisible" style="align-items: center;">
+        <span> Relations</span>
+        <div id="constraintsList" style="margin: 10px; width:90%; height: 50%; background: white; border-radius: 10px;">
+        </div>
+        <button id ="addConstraintBtn" > Add Relation </button>
+
+        <div style="background-color: white; background-color: white; padding: 10px;margin: 10px; border-radius: 10px;">
+          <span> Fillet Radius</span>
+          <input id="filletSize" type="number" step=".1" style="width:50px"></input>
+          <button id="addFillet">Add</button>
+          <button id="removeFillet" >Delete</button>
+        </div>
+        
+      </div>
+      <div id="addOperationPopup" class="opPopup invisible">
+        <label id="message"></label>
+  
+        <div class="row mainButtonDiv" >
+          <button  id="openOperationsDropdown">Set operation Type</button>
+          <div id="operationsDropDown" class="invisible col pu">
+            <button id="roughOp"><b>Rough</b></button>
+            <button id="faceOp" class="invisible"><b>Face</b></button>
+            <button id="profileOp"><b>Profile</b></button>
+            <button id="grooveOp"><b>Groove</b></button>
+            <button id="gCodeOp"><b>G Code</b></button>
+            <button id="profileFinishOp"><b>Profile Finish</b></button>
+          </div>
+        </div>
+
+        <div class="col mainButtonDiv" >
+          <button  id="openSelectToolDropdown">Set tool</button>
+          <div id="selectToolDropdown" class="invisible col pu"> </div>
+        </div>
+
+        <span id="selectLineDiv">
+          <div class = "col">
+            <button id="selectLineBtn" >select Face / Feature</button>
+            <label id="selectedLine" style="position:absolute; top:150px "></label>
+          </div>
+        </span>
+
+        <div style="position:relative; align-items: center !important;"   >
+          <div class="col invisible" id="profileOpParams" style=" top: 40px; width: 90%">
+            <div class="row tooltip-container" >
+              <label >Stock left </label>
+              <span class="tooltip-box">
+                <img src="./assets/profile_stock_left.png">
+              </span>
+              <input class="paramInput" id="stockLeftProfile"></input>
+            </div>
+            <div class="row tooltip-container" >
+              <label>depth of pass </label>
+              <span class="tooltip-box">
+                <img src="./assets/profile_dop.png">
+              </span>
+              <input class="paramInput" id="depthOfPassProfile"></input>
+            </div>
+            <div class="row tooltip-container" >
+              <label >Extra Pass count </label>
+              <span class="tooltip-box">
+                <img src="./assets/profile_nop.png">
+              </span>
+              <input class="paramInput" id="numberofPassesProfile"></input>
+            </div>
+          </div>
+  
+          <div class="col invisible" id="roughOpParams" style="width: 90%">
+            <div class="tooltip-container">
+              <label>Initial len </label>
+              <span class="tooltip-box">
+                <img src="./assets/rough_initial_len.png">
+              </span>
+              <input id="initialLenRough"></input>
+            </div>
+
+            <div class="invisible">
+              <label>Entry len </label>
+              <input id="entryLenRough"></input>
+            </div>
+
+            <div class="tooltip-container">
+              <label>Finish radius </label>
+              <span class="tooltip-box">
+                <img src="./assets/rough_final_radius.png">
+              </span>
+              <input id="finishDiameterRough"></input>
+            </div>
+
+            <div class="tooltip-container">
+              <label>Depth of pass </label>
+              <span class="tooltip-box">
+                <img src="./assets/rough_depth.png">
+              </span>
+              <input id="dopRough"></input>
+            </div>
+          
+            <div class="tooltip-container">
+              <label>(optional)final len </label>
+              <span class="tooltip-box">
+                <img src="./assets/rough_final_len.png">
+              </span>
+              <input id="othLenRough"></input>
+            </div>
+
+            <div class="tooltip-container">
+              <label>(optional)initial radius </label>
+              <span class="tooltip-box">
+                <img src="./assets/rough_initial_radius.png">
+              </span>
+              <input id="initRadiusRough"></input>
+            </div>
+            
+            <span> Or</span>
+            <span>
+              <button id ="roughLineBtn">Choose Line</button>
+            </span>
+
+          </div>
+
+          <div class="col invisible" id="profileFinishOpParams">
+            <div class = "row">
+                <button id="initialFinishPoint">Initial Point</button>
+                <span id="IFPLabel"> None Selected</span>
+
+            </div>
+            <div class = "row">
+              <button id="finalFinishPoint">Final Point</button>
+              <span id="FFPLabel">None Selected</span>
+            </div>
+
+          </div>
+
+
+          <div class="col invisible" id="partingOpParams" style="width:95%">
+
+            <div class="row tooltip-container">
+              <label>Length</label>       
+              <span class="tooltip-box">
+                <img src="./assets/groove_len.png">
+              </span>
+              <input id="lengthParting"></input>
+            </div>
+
+            <div class="row tooltip-container">
+              <label>Left Radius</label>  
+              <span class="tooltip-box">
+                <img src="./assets/groove_left_radius.png">
+              </span>
+              <input id="diamterParting"></input>
+            </div>
+
+            <div class="row tooltip-container">
+              <label>Peck Distance</label>
+              <span class="tooltip-box">
+                <img src="./assets/groove_peck.png">
+              </span>
+              <input id="peckDistance"></input>
+            </div>
+          </div>
+
+          <span id="cutStyleDiv" class="invisible mainButtonDiv" >
+            <button id="cutStyleBtn" >cut style</button>
+            <div id="cutStylesDropdown" class="invisible col pu" style="top:30px !important; ">
+              <button id="front">front</button>
+              <button id="back">back</button>
+              <button id="frontcube">frontcube</button>
+              <button id="backcube">backcube</button>
+              <button id="zigzag">zigzag</button>
+              <button id="zigzaginv">zigzaginv</button>
+            </div>
+          </span>
+
+          <textarea id="gCodeBox"  class="invisible" name="gCodeBox" rows="5" cols="33"> </textarea>
+        </div>
+
+        <div id="entryParams" class="invisible" style="top:450px;">
+          <div class="optionalsTitle"> Entry/Exit (optional)</div>  
+          <span style="width:100%; display: flex; justify-content: space-between; border-radius: 10px;">
+            <!-- <span> -->
+              <button id="entryBtn">Style</button>
+              <input placeholder="Entry/Exit Length" style="margin:10px" class="paramInput" id="entryLen" ></input>
+            <!-- </span> -->
+            <!-- <span>
+              <button id="exitBtn">Style</button>
+              <input placeholder="Entry/Exit Length" style="margin:10px" class="paramInput" id="exitLen" ></input>
+            </span> -->
+          </span>
+          
+          <div id="entryDropdown" class="invisible col pu" style="top:80px">
+            <span style="width:100%" class="tooltip-container">
+              <button id="topEntryBtn">top</button>
+              <span class="tooltip-box">
+                <img src="./assets/top_entry.png">
+              </span>
+            </span>
+            <span style="width:100%" class="tooltip-container">
+              <button id="flatEntryBtn">flat</button>
+              <span class="tooltip-box">
+                <img src="./assets/flat_entry.png">
+              </span>
+            </span>
+            <span style="width:100%" class="tooltip-container">
+              <button id="angleEntryBtn">angle</button>
+              <span class="tooltip-box">
+                <img src="./assets/angle_entry.png">
+              </span>
+            </span>
+          </div>
+        </div>
+        <label class="invisible" id="selectedOp">No op selected</label>
+
+        <span id="feedDiv" >
+          <div class="row optionalsTitle">Feed</div>
+            <input id="feed" placeholder="inches per minute" style="width:90% ">
+        </span>
+
+        <span id="aproachDiv" >
+          <div class="row optionalsTitle">Approach/Retract (optional)</div>
+          <div class = "row">
+            Aproach
+              <button id="SetAproachBtn">Point</button>
+              <button id="AproachStyleBtn">Style</button>
+          </div>
+
+          <div class = "row">
+            Retract
+              <button id="SetRetractBtn">Point</button>
+              <button id="RetractStyleBtn">Style</button>
+          </div>
+
+          <div id="aproachStylesDropdown" class=" invisible col pu" style="top:70px !important">
+            <button id="firstXAp">First X then Y</button>
+            <button id="firstYAp">First Y then X</button>
+            <button id="directAp">Direct</button>
+            <button class="invisible" id="circleAp">Circle</button>
+            <button class="invisible" id="invCircleAp">Inverse Circle</button>
+          </div>
+        </span>
+
+        <span class="row" style="position:absolute ; bottom:10px; left: 10px">
+          <button id="calcOp" class="controlBtn">Calculate</button>
+          <button id="publishOp" class="controlBtn">Create</button>
+          <button id="closeOp" class="controlBtn">Cancel</button>
+        </span>
+
+        <div id="simulationDiv" class="col" style="top:555px">
+          <div class="row" style="justify-content: center; font-weight: bold; "> Simulation </div>
+          <div class="row" style="justify-content: center;">
+            <button id="simulateOp"> Play</button>
+            <button id="pauseSim"> ||</button>
+            <button id="oneX">1x</button>
+            <button id="tenX">10x</button>
+            <button id="hundredX">100x</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <label class="invisible" id="indicator"></label>
+  </body>
+</html>
